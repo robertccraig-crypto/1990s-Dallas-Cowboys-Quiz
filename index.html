@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dallas Cowboys Quiz – The Dynasty Years</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #003594;
+    --navy-dark: #002060;
+    --navy-deeper: #001240;
+    --silver: #869397;
+    --silver-light: #c0c8cc;
+    --silver-bright: #e8ecee;
+    --white: #FFFFFF;
+    --gold: #c9a84c;
+    --correct: #2d6a4f;
+    --correct-bg: #d8f3dc;
+    --wrong: #9b2335;
+    --wrong-bg: #fde8ea;
+    --star-yellow: #FFD700;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--navy-deeper);
+    background-image:
+      radial-gradient(ellipse at 50% -10%, rgba(0, 53, 148, 0.6) 0%, transparent 60%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 80px,
+        rgba(134, 147, 151, 0.04) 80px,
+        rgba(134, 147, 151, 0.04) 81px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 80px,
+        rgba(134, 147, 151, 0.04) 80px,
+        rgba(134, 147, 151, 0.04) 81px
+      );
+    min-height: 100vh;
+    font-family: 'Barlow', sans-serif;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 60px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .star-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .star {
+    font-size: 1.8rem;
+    color: var(--star-yellow);
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+    animation: starPulse 3s ease-in-out infinite;
+  }
+
+  .star:nth-child(2) { animation-delay: 0.5s; font-size: 2.4rem; }
+  .star:nth-child(3) { animation-delay: 1s; }
+
+  @keyframes starPulse {
+    0%, 100% { filter: drop-shadow(0 0 6px rgba(255,215,0,0.5)); }
+    50% { filter: drop-shadow(0 0 14px rgba(255,215,0,0.9)); }
+  }
+
+  .header-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    color: var(--white);
+    letter-spacing: 4px;
+    line-height: 1;
+    text-shadow:
+      2px 2px 0 var(--navy),
+      4px 4px 0 rgba(0,0,0,0.4);
+    margin-bottom: 4px;
+  }
+
+  .header-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(0.95rem, 3vw, 1.2rem);
+    font-weight: 700;
+    color: var(--silver-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .silver-bar {
+    width: 100%;
+    max-width: 400px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--silver-light), var(--star-yellow), var(--silver-light), transparent);
+    margin: 10px auto;
+    border-radius: 2px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-container {
+    width: 100%;
+    max-width: 720px;
+    margin-bottom: 16px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .progress-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--silver-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .progress-score {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    color: var(--star-yellow);
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(255,215,0,0.4);
+  }
+
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(134,147,151,0.3);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--navy), var(--silver-light), var(--star-yellow));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  /* ── QUIZ CARD ── */
+  .quiz-card {
+    background: var(--white);
+    border-radius: 4px;
+    width: 100%;
+    max-width: 720px;
+    overflow: hidden;
+    border: 1px solid rgba(134,147,151,0.4);
+    box-shadow:
+      0 0 0 3px var(--navy),
+      0 0 0 5px var(--silver),
+      8px 8px 24px rgba(0,0,0,0.5);
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    padding: 16px 20px;
+    border-bottom: 3px solid var(--star-yellow);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .q-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.8rem;
+    color: var(--star-yellow);
+    background: rgba(0,0,0,0.3);
+    border: 2px solid var(--star-yellow);
+    border-radius: 3px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(255,215,0,0.5);
+  }
+
+  .q-meta { flex: 1; }
+
+  .q-category {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--silver-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    opacity: 0.8;
+  }
+
+  .question-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.35;
+  }
+
+  /* ── FEEDBACK BANNER ── */
+  .feedback-banner {
+    display: none;
+    padding: 10px 20px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    text-align: center;
+    letter-spacing: 2px;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+  }
+
+  .feedback-banner.correct-bg {
+    display: block;
+    background: var(--correct-bg);
+    color: var(--correct);
+  }
+
+  .feedback-banner.wrong-bg {
+    display: block;
+    background: var(--wrong-bg);
+    color: var(--wrong);
+  }
+
+  /* ── CHOICES ── */
+  .choices-section {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    background: #f7f8fa;
+  }
+
+  .choice-btn {
+    background: var(--white);
+    border: 2px solid #d0d5da;
+    border-radius: 4px;
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(0.88rem, 2vw, 0.98rem);
+    font-weight: 600;
+    color: #1a2233;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .choice-btn:hover:not(:disabled) {
+    background: #eef2f8;
+    border-color: var(--navy);
+    transform: translateX(4px);
+    box-shadow: -3px 0 0 var(--navy);
+  }
+
+  .choice-letter {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.15rem;
+    color: var(--navy);
+    min-width: 22px;
+    letter-spacing: 1px;
+  }
+
+  .choice-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+    box-shadow: -3px 0 0 var(--correct);
+  }
+  .choice-btn.correct .choice-letter { color: var(--correct); }
+
+  .choice-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: var(--wrong);
+    box-shadow: -3px 0 0 var(--wrong);
+  }
+  .choice-btn.wrong .choice-letter { color: var(--wrong); }
+
+  .choice-btn.reveal-correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: var(--correct);
+    box-shadow: -3px 0 0 var(--correct);
+    animation: revealPulse 0.4s ease;
+  }
+  .choice-btn.reveal-correct .choice-letter { color: var(--correct); }
+
+  @keyframes revealPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+    100% { transform: scale(1); }
+  }
+
+  .choice-btn:disabled { cursor: default; transform: none !important; }
+
+  /* ── EXPLANATION ── */
+  .explanation {
+    display: none;
+    background: linear-gradient(135deg, #f0f4fb 0%, #e8edf5 100%);
+    border-top: 3px solid var(--navy);
+    padding: 16px 20px;
+    animation: slideDown 0.3s ease;
+  }
+
+  .explanation.show { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .explanation-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 0.85rem;
+    color: var(--navy);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .explanation-text {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334;
+    line-height: 1.55;
+  }
+
+  /* ── NEXT BUTTON ── */
+  .next-btn {
+    display: none;
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: var(--star-yellow);
+    border: 2px solid var(--star-yellow);
+    border-radius: 4px;
+    padding: 13px 28px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin: 0 20px 20px auto;
+    display: none;
+    transition: all 0.15s;
+    box-shadow: 0 0 12px rgba(255,215,0,0.2);
+  }
+
+  .next-btn:hover {
+    background: linear-gradient(135deg, var(--navy), #0047bb);
+    box-shadow: 0 0 20px rgba(255,215,0,0.4);
+    transform: translateY(-1px);
+  }
+
+  .next-btn:active { transform: translateY(1px); }
+
+  .next-btn-wrap {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 20px 20px;
+    background: #f7f8fa;
+  }
+
+  /* ── RESULTS ── */
+  #results-screen {
+    display: none;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .results-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(134,147,151,0.4);
+    box-shadow:
+      0 0 0 3px var(--navy),
+      0 0 0 5px var(--silver),
+      8px 8px 24px rgba(0,0,0,0.5);
+  }
+
+  .results-header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    padding: 28px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--star-yellow);
+  }
+
+  .results-star { font-size: 3rem; display: block; margin-bottom: 8px; }
+
+  .results-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--white);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.3);
+  }
+
+  .score-display {
+    background: var(--navy-deeper);
+    padding: 24px;
+    text-align: center;
+    border-bottom: 3px solid rgba(255,255,255,0.1);
+  }
+
+  .score-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 4rem;
+    color: var(--star-yellow);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+    display: block;
+  }
+
+  .score-pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--silver-light);
+    letter-spacing: 2px;
+  }
+
+  .verdict {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #eee;
+  }
+
+  .verdict-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.6rem;
+    color: var(--navy);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .verdict-sub {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #556;
+    line-height: 1.4;
+  }
+
+  .breakdown {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .breakdown-item {
+    background: #f4f6f9;
+    border: 2px solid #e0e4ea;
+    border-radius: 4px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .breakdown-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    display: block;
+  }
+
+  .breakdown-num.c { color: var(--correct); }
+  .breakdown-num.w { color: var(--wrong); }
+
+  .breakdown-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #889;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .restart-btn {
+    display: block;
+    width: calc(100% - 40px);
+    margin: 0 20px 20px;
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: var(--star-yellow);
+    border: 2px solid var(--star-yellow);
+    border-radius: 4px;
+    padding: 15px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255,215,0,0.2);
+    transition: all 0.15s;
+  }
+
+  .restart-btn:hover {
+    box-shadow: 0 0 20px rgba(255,215,0,0.4);
+    transform: translateY(-1px);
+  }
+
+  .footer {
+    margin-top: 24px;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(134,147,151,0.5);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="star-row">
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+  </div>
+  <div class="header-title">Dallas Cowboys</div>
+  <div class="silver-bar"></div>
+  <div class="header-sub">The Dynasty Years · 1990s Trivia Challenge</div>
+</div>
+
+<div class="progress-container" id="progress-container">
+  <div class="progress-header">
+    <span class="progress-label" id="progress-label">Question 1 of 50</span>
+    <span class="progress-score" id="progress-score">Score: 0</span>
+  </div>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+  </div>
+</div>
+
+<div class="quiz-card" id="quiz-card">
+  <div class="card-header">
+    <div class="q-number" id="q-number">1</div>
+    <div class="q-meta">
+      <div class="q-category">★ Dallas Cowboys Dynasty</div>
+      <div class="question-text" id="question-text">Loading...</div>
+    </div>
+  </div>
+
+  <div class="feedback-banner" id="feedback-banner"></div>
+
+  <div class="choices-section" id="choices-section"></div>
+
+  <div class="explanation" id="explanation">
+    <div class="explanation-title">★ Inside The Huddle</div>
+    <div class="explanation-text" id="explanation-text"></div>
+  </div>
+
+  <div class="next-btn-wrap">
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+  </div>
+</div>
+
+<div id="results-screen">
+  <div class="results-card">
+    <div class="results-header">
+      <span class="results-star" id="results-star">★</span>
+      <div class="results-title" id="results-title">Final Score</div>
+    </div>
+    <div class="score-display">
+      <span class="score-number" id="final-score">0 / 50</span>
+      <div class="score-pct" id="final-pct">0%</div>
+    </div>
+    <div class="verdict">
+      <div class="verdict-text" id="verdict-title">How America's Team Rates You</div>
+      <div class="verdict-sub" id="verdict-sub"></div>
+    </div>
+    <div class="breakdown">
+      <div class="breakdown-item">
+        <span class="breakdown-num c" id="final-correct">0</span>
+        <span class="breakdown-label">✓ Correct</span>
+      </div>
+      <div class="breakdown-item">
+        <span class="breakdown-num w" id="final-wrong">0</span>
+        <span class="breakdown-label">✗ Missed</span>
+      </div>
+    </div>
+    <button class="restart-btn" onclick="restartQuiz()">★ Play Again ★</button>
+  </div>
+</div>
+
+<div class="footer">How 'Bout Them Cowboys · Est. 1960 · Dallas, Texas</div>
+
+<script>
+const questions = [
+  {
+    q: "The Cowboys' offensive core was known as 'The Triplets.' Which three players made up that trio?",
+    choices: ["Aikman, Smith, Novacek", "Aikman, Smith, Irvin", "Smith, Irvin, Johnston", "Aikman, Irvin, Harper"],
+    answer: 1,
+    explain: "Troy Aikman (QB), Emmitt Smith (RB), and Michael Irvin (WR) formed 'The Triplets' — arguably the most dominant offensive trio of the 1990s. Each ended up in the Pro Football Hall of Fame."
+  },
+  {
+    q: "Who coached the Cowboys to Super Bowls XXVII and XXVIII?",
+    choices: ["Barry Switzer", "Tom Landry", "Jimmy Johnson", "Chan Gailey"],
+    answer: 2,
+    explain: "Jimmy Johnson rebuilt the Cowboys from 1-15 in his first season (1989) into back-to-back Super Bowl champions in just four years. His falling out with Jerry Jones after the second title remains one of football's most dramatic partings."
+  },
+  {
+    q: "The same AFC team appeared in Super Bowl XXVII and XXVIII against the Cowboys. Which team was it?",
+    choices: ["Miami Dolphins", "Pittsburgh Steelers", "New England Patriots", "Buffalo Bills"],
+    answer: 3,
+    explain: "The Buffalo Bills faced Dallas in both Super Bowl XXVII (a 52-17 rout) and XXVIII (30-13). The Bills were in the midst of their unprecedented four consecutive Super Bowl appearances — all losses."
+  },
+  {
+    q: "Who was named MVP of Super Bowl XXVII after the 1992 season?",
+    choices: ["Emmitt Smith", "Michael Irvin", "Troy Aikman", "Charles Haley"],
+    answer: 2,
+    explain: "Troy Aikman threw for 273 yards and 4 touchdown passes in a 52-17 blowout. He completed 22 of 30 attempts with no interceptions — a near-flawless performance on the biggest stage."
+  },
+  {
+    q: "Who was named MVP of Super Bowl XXVIII after the 1993 season?",
+    choices: ["Troy Aikman", "Emmitt Smith", "Michael Irvin", "Daryl Johnston"],
+    answer: 1,
+    explain: "Emmitt Smith rushed for 132 yards and two touchdowns as Dallas rallied from a halftime deficit to beat the Bills 30-13. He also caught a crucial pass to set up a pivotal score in the second half."
+  },
+  {
+    q: "Which defensive end won 5 Super Bowl rings total — two with the 49ers and three with the Cowboys?",
+    choices: ["Tony Tolbert", "Jim Jeffcoat", "Leon Lett", "Charles Haley"],
+    answer: 3,
+    explain: "Charles Haley is the only player in NFL history to win five Super Bowl rings. He won Super Bowls XIX and XXIII with San Francisco, then XXVII, XXVIII, and XXX with Dallas — making him the ultimate dynasty player of his era."
+  },
+  {
+    q: "Who replaced Jimmy Johnson as head coach of the Cowboys following Super Bowl XXVIII?",
+    choices: ["Chan Gailey", "Dave Wannstedt", "Barry Switzer", "Norv Turner"],
+    answer: 2,
+    explain: "Barry Switzer, the legendary Oklahoma Sooners coach, was hired by Jerry Jones in 1994. He led the Cowboys to a third Super Bowl title (XXX) despite a sometimes chaotic tenure, becoming one of very few coaches to win a college national championship and a Super Bowl."
+  },
+  {
+    q: "What number did Emmitt Smith wear throughout his Cowboys career?",
+    choices: ["#33", "#22", "#32", "#34"],
+    answer: 1,
+    explain: "Emmitt Smith wore #22 for the entirety of his Cowboys career. He would go on to become the NFL's all-time leading rusher, breaking Walter Payton's record in 2002."
+  },
+  {
+    q: "Troy Aikman was the #1 overall pick in which NFL Draft?",
+    choices: ["1988", "1990", "1989", "1987"],
+    answer: 2,
+    explain: "Dallas selected Aikman #1 overall in the 1989 draft — the result of their dreadful 3-13 1988 season under Tom Landry. Aikman's arrival, combined with the Herschel Walker trade that same year, set the dynasty in motion."
+  },
+  {
+    q: "The 1989 Herschel Walker trade sent Walker to which team, providing Dallas with a haul of draft picks that built the dynasty?",
+    choices: ["San Francisco 49ers", "Los Angeles Raiders", "Minnesota Vikings", "Philadelphia Eagles"],
+    answer: 2,
+    explain: "Dallas traded Walker to Minnesota in October 1989 for five players and six draft picks — 18 assets in total. Those picks were used to draft Emmitt Smith, Russell Maryland, Alvin Harper, and others who formed the championship core."
+  },
+  {
+    q: "What was Michael Irvin's famous nickname?",
+    choices: ["The Phantom", "The Playmaker", "Prime Time", "The Franchise"],
+    answer: 1,
+    explain: "Michael Irvin earned 'The Playmaker' through sheer force of will — making acrobatic catches in traffic, refusing to go down on first contact, and elevating his game in the biggest moments. He attended the University of Miami, another famously nicknamed squad."
+  },
+  {
+    q: "What jersey number did Michael Irvin wear?",
+    choices: ["#80", "#84", "#88", "#82"],
+    answer: 2,
+    explain: "Michael Irvin wore #88 throughout his Cowboys career. The number has been widely associated with elite NFL receivers, but few wore it with the swagger and productivity that Irvin brought to Dallas."
+  },
+  {
+    q: "In Super Bowl XXVII, which Cowboys lineman famously fumbled a recovery near the goal line — only to have the ball stripped by Bills receiver Don Beebe before it crossed?",
+    choices: ["Erik Williams", "Nate Newton", "Leon Lett", "Mark Tuinei"],
+    answer: 2,
+    explain: "Leon Lett scooped up a fumble and was showboating toward the end zone when Don Beebe — the only Bill still running — stripped the ball at the one-yard line. It was one of the most famous plays in Super Bowl history, though it had no effect on the 52-17 final."
+  },
+  {
+    q: "What college did Troy Aikman attend before being drafted by Dallas?",
+    choices: ["Texas", "Oklahoma", "UCLA", "USC"],
+    answer: 2,
+    explain: "Aikman transferred from Oklahoma to UCLA, where he played under Terry Donahue. He initially started at Oklahoma under Barry Switzer — the same man who would later coach him to a Super Bowl in Dallas."
+  },
+  {
+    q: "Michael Irvin played college football at which university?",
+    choices: ["Florida State", "Miami (Florida)", "Oklahoma", "Notre Dame"],
+    answer: 1,
+    explain: "Irvin was part of the legendary University of Miami program under Jimmy Johnson — the same coach who would draft him 11th overall in 1988 and later coach him to two Super Bowls in Dallas."
+  },
+  {
+    q: "Emmitt Smith was selected with which overall pick in the 1990 NFL Draft?",
+    choices: ["5th", "11th", "17th", "25th"],
+    answer: 2,
+    explain: "Dallas grabbed Smith 17th overall despite many teams passing on him due to concerns about his size (5'9\") and speed. He would silence every skeptic, winning four NFL rushing titles and three Super Bowls."
+  },
+  {
+    q: "What college did Emmitt Smith attend?",
+    choices: ["Florida State", "Georgia", "Alabama", "Florida"],
+    answer: 3,
+    explain: "Smith starred at the University of Florida under coach Galen Hall and Steve Spurrier, setting school rushing records before entering the 1990 draft after his junior year."
+  },
+  {
+    q: "What was the Cowboys' home stadium called during the 1990s dynasty, and in which city was it actually located?",
+    choices: ["Cowboys Stadium in Dallas", "Texas Stadium in Irving", "AT&T Stadium in Arlington", "Lone Star Field in Fort Worth"],
+    answer: 1,
+    explain: "Texas Stadium was located in Irving, Texas — a common source of confusion since the team is called the Dallas Cowboys. It opened in 1971 and was the Cowboys' home until the move to Cowboys Stadium (now AT&T Stadium) in Arlington in 2009."
+  },
+  {
+    q: "Texas Stadium had a famous architectural quirk that inspired a well-known joke about God. What was it?",
+    choices: ["It had no end zones painted on the field", "It had a hole in the roof", "It had only one scoreboard", "It had no seats on one sideline"],
+    answer: 1,
+    explain: "The incomplete roof left a large opening over the playing field. The famous quip — often attributed to Don Meredith — was that the hole was there 'so God can watch his favorite team.' The opening also meant players could be rained on during games."
+  },
+  {
+    q: "Emmitt Smith held out for the first two games of the 1993 season. What was Dallas's record in those two games without him?",
+    choices: ["1-1", "0-2", "2-0", "0-2 and they nearly fired Jimmy Johnson"],
+    answer: 1,
+    explain: "Dallas went 0-2 without Smith, losing to the Giants and Bills. Smith returned, signed a new deal, and proceeded to win both the NFL rushing title and the Super Bowl that same season — making his leverage entirely justified."
+  },
+  {
+    q: "Emmitt Smith famously played through a separated shoulder in a crucial late-1993 regular season game that helped clinch the division. That game was against which opponent?",
+    choices: ["Philadelphia Eagles", "Washington Redskins", "New York Giants", "San Francisco 49ers"],
+    answer: 2,
+    explain: "Against the Giants on the final day of the regular season, Smith played through a separated shoulder and rushed for 168 yards with a touchdown. Dallas won 16-13 in overtime to clinch the NFC East division title — one of the gutsiest performances in Cowboys history."
+  },
+  {
+    q: "Who was the Cowboys' starting fullback throughout most of the dynasty years, nicknamed 'Moose'?",
+    choices: ["Daryl Johnston", "Robert Delpino", "Darryl Henley", "Lorenzo Neal"],
+    answer: 0,
+    explain: "Daryl 'Moose' Johnston wore #48 and was the unsung hero of the Cowboys' running game — a ferocious blocker who cleared the holes that made Emmitt Smith's production possible. Johnston was also a capable receiver out of the backfield."
+  },
+  {
+    q: "Who was the Cowboys' primary starting tight end during the Super Bowl championship years?",
+    choices: ["Eric Green", "Jay Novacek", "Shannon Sharpe", "Keith Jackson"],
+    answer: 1,
+    explain: "Jay Novacek was a reliable, sure-handed tight end who made five Pro Bowls in a Cowboys uniform. He was Troy Aikman's security blanket on third downs and in the red zone throughout the dynasty years."
+  },
+  {
+    q: "Which team did the Cowboys lose to in the 1994 NFC Championship Game, ending their bid for a third straight Super Bowl?",
+    choices: ["Green Bay Packers", "Philadelphia Eagles", "San Francisco 49ers", "Carolina Panthers"],
+    answer: 2,
+    explain: "The 49ers beat Dallas 38-28 in the 1994 NFC Championship, snapping the Cowboys' two-year Super Bowl streak. San Francisco then beat San Diego in Super Bowl XXIX. The Cowboys would be back the following year, however."
+  },
+  {
+    q: "Which flamboyant cornerback signed with the Cowboys in 1995, bringing both elite shutdown coverage and an entirely new level of star power to Dallas?",
+    choices: ["Kevin Smith", "Larry Brown", "Eric Turner", "Deion Sanders"],
+    answer: 3,
+    explain: "Deion 'Prime Time' / 'Neon Deion' Sanders signed a then-record $35 million deal with Dallas in September 1995. He immediately transformed the Cowboys' secondary and helped them win Super Bowl XXX that season."
+  },
+  {
+    q: "Who was named MVP of Super Bowl XXX after the 1995 season — a surprise choice over bigger names?",
+    choices: ["Troy Aikman", "Emmitt Smith", "Deion Sanders", "Larry Brown"],
+    answer: 3,
+    explain: "Cornerback Larry Brown was named Super Bowl XXX MVP after intercepting two Neil O'Donnell passes that directly led to Dallas touchdowns. Neither interception should have happened — O'Donnell threw both directly to Brown — but Dallas took full advantage in a 27-17 win."
+  },
+  {
+    q: "Which team did the Cowboys defeat in Super Bowl XXX?",
+    choices: ["San Francisco 49ers", "Green Bay Packers", "Pittsburgh Steelers", "New England Patriots"],
+    answer: 2,
+    explain: "Dallas beat the Pittsburgh Steelers 27-17 in Super Bowl XXX, played in Tempe, Arizona. Neil O'Donnell's two inexplicable interceptions gifted the Cowboys 14 points and effectively decided the game."
+  },
+  {
+    q: "Troy Aikman's career Super Bowl record with the Cowboys was:",
+    choices: ["2-1", "3-0", "2-0", "3-1"],
+    answer: 1,
+    explain: "Aikman went 3-0 in Super Bowls — a perfect record. He never lost a conference championship game either, going 5-0 in the NFC Championship. His postseason record makes him one of the winningest QBs in playoff history."
+  },
+  {
+    q: "Who was the Cowboys' offensive coordinator under Jimmy Johnson, widely credited with designing their high-powered attack?",
+    choices: ["Dave Wannstedt", "Ernie Zampese", "Norv Turner", "Mike Zimmer"],
+    answer: 2,
+    explain: "Norv Turner served as offensive coordinator from 1991-1993, designing the system that maximized Aikman, Smith, and Irvin. After the dynasty, he became one of the most sought-after offensive minds in football."
+  },
+  {
+    q: "Jerry Jones purchased the Cowboys and fired which legendary head coach in February 1989?",
+    choices: ["Dan Reeves", "Mike Ditka", "Tom Landry", "Chuck Noll"],
+    answer: 2,
+    explain: "Tom Landry had coached the Cowboys for 29 seasons — the only head coach in franchise history. Jerry Jones's decision to fire him by phone (before even arriving in Dallas) was one of the most controversial moves in NFL history."
+  },
+  {
+    q: "Which player was selected #1 overall in the 1991 NFL Draft by Dallas, using picks acquired in the Herschel Walker trade?",
+    choices: ["Kevin Smith", "Erik Williams", "Alvin Harper", "Russell Maryland"],
+    answer: 3,
+    explain: "Russell Maryland, a dominant nose tackle from Miami, went #1 overall in 1991 — a direct product of the Walker trade bonanza. His presence anchored the Cowboys' defensive line during the championship years."
+  },
+  {
+    q: "Wide receiver Alvin Harper, Michael Irvin's complement on the Cowboys, had a signature moment in the 1993 NFC Championship. What happened?",
+    choices: ["He caught the game-winning TD in overtime", "He returned a punt for a touchdown", "He caught a crucial 70-yard pass that set up a go-ahead score", "He recovered a fumble on the 49ers' two-yard line"],
+    answer: 2,
+    explain: "Harper caught a 70-yard pass from Aikman in the fourth quarter that set up a decisive touchdown, helping Dallas beat San Francisco 38-21 to advance to Super Bowl XXVIII. It was the signature moment of Harper's career."
+  },
+  {
+    q: "Darren Woodson became one of the most decorated safeties in Cowboys history. What position did he play?",
+    choices: ["Free Safety", "Strong Safety", "Cornerback", "Linebacker"],
+    answer: 1,
+    explain: "Darren Woodson played strong safety and became the Dallas Cowboys' all-time leader in interceptions. He was a physical, versatile player who made three Pro Bowls and was a key member of all three championship defenses."
+  },
+  {
+    q: "Which enormous offensive guard, drafted in 1994, became legendary for his strength and became regarded as one of the greatest offensive linemen of all time?",
+    choices: ["Nate Newton", "Mark Stepnoski", "Erik Williams", "Larry Allen"],
+    answer: 3,
+    explain: "Larry Allen is widely considered the strongest player in NFL history. He reportedly bench-pressed 700 pounds. A five-time All-Pro, Allen was a mauling run-blocker and gave the Cowboys' already dominant offensive line an even more devastating dimension."
+  },
+  {
+    q: "Linebacker Ken Norton Jr. won Super Bowls with the Cowboys and then immediately won another Super Bowl with which team the following season?",
+    choices: ["Green Bay Packers", "Pittsburgh Steelers", "San Francisco 49ers", "Miami Dolphins"],
+    answer: 2,
+    explain: "After winning Super Bowls XXVII and XXVIII with Dallas, Norton signed with San Francisco and won Super Bowl XXIX after the 1994 season — making him one of very few players to win three consecutive Super Bowls with two different teams."
+  },
+  {
+    q: "Barry Switzer was previously head coach of which dominant college football program?",
+    choices: ["Texas Longhorns", "Nebraska Cornhuskers", "Oklahoma Sooners", "Alabama Crimson Tide"],
+    answer: 2,
+    explain: "Switzer won three national championships at Oklahoma (1974, 1975, 1985) before stepping away in 1988. His hiring by Jerry Jones was controversial — he had never coached in the NFL — but he delivered a Super Bowl title in his second season."
+  },
+  {
+    q: "Who was the Cowboys' head coach during the disappointing 1998 and 1999 seasons as the dynasty wound down?",
+    choices: ["Dave Campo", "Wade Phillips", "Chan Gailey", "Mike Zimmer"],
+    answer: 2,
+    explain: "Chan Gailey replaced Barry Switzer in 1998. The Cowboys went 10-6 in his first season but lost in the first round of the playoffs. He was fired after a 8-8 1999 season, marking the definitive end of the dynasty era."
+  },
+  {
+    q: "What was the final score of Super Bowl XXVII — the Cowboys' 52-point explosion against the Bills?",
+    choices: ["Cowboys 42, Bills 20", "Cowboys 52, Bills 17", "Cowboys 45, Bills 21", "Cowboys 38, Bills 14"],
+    answer: 1,
+    explain: "Cowboys 52, Bills 17 — still one of the most lopsided Super Bowl scores in history. Nine different Dallas players scored, and the Bills had five turnovers in the second half alone. It announced the arrival of the Cowboys dynasty to the entire country."
+  },
+  {
+    q: "Leon Lett had a second famous blunder — this one on Thanksgiving Day 1993 against the Dolphins. What happened?",
+    choices: ["He dropped a game-clinching interception", "He jumped offsides on a pivotal fourth down", "He touched a short missed field goal attempt on a slick field, giving Miami a second chance that they converted to win", "He fumbled at the goal line with one minute left"],
+    answer: 2,
+    explain: "In icy conditions on Thanksgiving, Miami's Pete Stoyanovich appeared to miss a short field goal — but Lett slid in and touched the ball, negating the miss. Miami re-kicked and made the field goal to win 16-14. Cowboys fans still wince at the mention of it."
+  },
+  {
+    q: "Michael Irvin attended which university before being drafted by Dallas in 1988?",
+    choices: ["Florida State", "Texas", "Miami", "Georgia"],
+    answer: 2,
+    explain: "Irvin starred at the University of Miami under Jimmy Johnson — the same coach who would select him 11th overall and coach him to two Super Bowls. The Miami-to-Cowboys pipeline was a key thread in the dynasty's formation."
+  },
+  {
+    q: "What number did Troy Aikman wear throughout his Cowboys career?",
+    choices: ["#7", "#12", "#8", "#10"],
+    answer: 2,
+    explain: "Troy Aikman wore #8. The number has since been retired by the Cowboys in his honor. Aikman started every playoff game of the dynasty era and posted a career passer rating of 81.6 — considered excellent for the era."
+  },
+  {
+    q: "The Cowboys' 1995 NFC Championship victory over which team sent them to Super Bowl XXX?",
+    choices: ["San Francisco 49ers", "Philadelphia Eagles", "Green Bay Packers", "Carolina Panthers"],
+    answer: 2,
+    explain: "Dallas beat Green Bay 38-27 in the NFC Championship after the 1995 season, avenging their embarrassing first-round playoff exit to the Packers the prior year. The Cowboys then beat Pittsburgh in Super Bowl XXX."
+  },
+  {
+    q: "Troy Aikman threw how many touchdown passes in Super Bowl XXVII?",
+    choices: ["3", "5", "4", "6"],
+    answer: 2,
+    explain: "Aikman threw 4 touchdown passes in Super Bowl XXVII — to Michael Irvin (twice), Jay Novacek, and Alvin Harper. He was nearly flawless, completing 22 of 30 passes for 273 yards with zero interceptions."
+  },
+  {
+    q: "Emmitt Smith's 1993 season was remarkable — he held out, missed two games, returned, and still accomplished what double achievement?",
+    choices: ["Won MVP and set a single-season rushing record", "Won the rushing title and was named Super Bowl MVP", "Rushed for 1,500 yards and made the Pro Bowl starter", "Won the rushing title and the regular season MVP award"],
+    answer: 1,
+    explain: "Smith won his third consecutive NFL rushing title despite the holdout and missing two games, then capped it with a Super Bowl XXVIII MVP performance. It remains one of the greatest single-season achievements by a running back in NFL history."
+  },
+  {
+    q: "Which Cowboys cornerback started opposite Deion Sanders in Super Bowl XXX and was named game MVP?",
+    choices: ["Kevin Smith", "Brock Marion", "Larry Brown", "Clayton Holmes"],
+    answer: 2,
+    explain: "Larry Brown's two interceptions of Neil O'Donnell directly led to 14 Dallas points. With Deion Sanders on the other side drawing Pittsburgh's top receiver away, Brown was left to exploit O'Donnell's inexplicable decisions — and he did exactly that."
+  },
+  {
+    q: "What school's offensive system and coaching tree heavily influenced the Cowboys' offense under Jimmy Johnson?",
+    choices: ["Oklahoma", "Miami (Florida)", "Florida State", "Notre Dame"],
+    answer: 1,
+    explain: "Jimmy Johnson brought his Miami Hurricanes system and pipeline to Dallas — drafting and recruiting from his former program (Irvin, Russell Maryland) and using the same offensive philosophies that made the Hurricanes a college dynasty in the 1980s."
+  },
+  {
+    q: "Nate Newton, the massive Cowboys offensive guard, was known for what in addition to his blocking ability?",
+    choices: ["His background as a competitive powerlifter", "His colorful post-game interviews and gregarious personality", "His history as a baseball draft pick", "His side career as a professional wrestler"],
+    answer: 1,
+    explain: "Nate Newton — nicknamed 'The Kitchen' — was as well-known for his booming personality and hilarious media presence as for his play on the field. He was one of the most entertaining interviews in the NFL during the dynasty years."
+  },
+  {
+    q: "Jerry Jones purchased the Dallas Cowboys in 1989 for approximately how much?",
+    choices: ["$60 million", "$90 million", "$140 million", "$200 million"],
+    answer: 2,
+    explain: "Jones bought the Cowboys for approximately $140 million in 1989 — considered a steep price at the time. The franchise is now the most valuable sports team in the world, worth an estimated $10+ billion, making it one of the greatest business investments in sports history."
+  },
+  {
+    q: "Deion Sanders also played which other professional sport during his time with the Cowboys?",
+    choices: ["Basketball", "Baseball", "Tennis", "Track (Olympic sprinter)"],
+    answer: 1,
+    explain: "Sanders was a two-sport professional, playing outfield in Major League Baseball even during his NFL seasons. He played for several teams including the Braves and Giants. He is the only athlete to play in both a Super Bowl and a World Series."
+  },
+  {
+    q: "What was the Cowboys' regular season record in Jimmy Johnson's final championship season of 1993?",
+    choices: ["11-5", "12-4", "13-3", "14-2"],
+    answer: 1,
+    explain: "The Cowboys went 12-4 in the 1993 regular season — including 0-2 without Emmitt Smith — before rolling through the playoffs to win Super Bowl XXVIII. It was Johnson's final season before his famous falling-out with Jerry Jones."
+  },
+  {
+    q: "Which of these Hall of Famers was NOT part of the core Cowboys dynasty roster during their 1992-1995 championship run?",
+    choices: ["Deion Sanders", "Charles Haley", "Emmitt Smith", "Barry Sanders"],
+    answer: 3,
+    explain: "Barry Sanders was the electrifying Detroit Lions running back — a Cowboys rival and contemporary of Emmitt Smith, but never a Cowboy. Deion Sanders (1995), Charles Haley (1992-1996), and Emmitt Smith (1990-2002) were all key dynasty pieces."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById('q-number').textContent = current + 1;
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('progress-label').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('progress-score').textContent = `Score: ${score}`;
+  document.getElementById('progress-bar').style.width = `${(current / questions.length) * 100}%`;
+
+  const section = document.getElementById('choices-section');
+  section.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.choices.forEach((choice, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-letter">${letters[i]}</span><span>${choice}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    section.appendChild(btn);
+  });
+
+  document.getElementById('explanation').classList.remove('show');
+  document.getElementById('next-btn').style.display = 'none';
+  const banner = document.getElementById('feedback-banner');
+  banner.className = 'feedback-banner';
+  banner.textContent = '';
+  answered = false;
+}
+
+function selectAnswer(selected) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const buttons = document.querySelectorAll('.choice-btn');
+  const banner = document.getElementById('feedback-banner');
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (selected === q.answer) {
+    score++;
+    buttons[selected].classList.add('correct');
+    banner.className = 'feedback-banner correct-bg';
+    banner.textContent = '★ Correct! How \'Bout Them Cowboys!';
+  } else {
+    buttons[selected].classList.add('wrong');
+    buttons[q.answer].classList.add('reveal-correct');
+    banner.className = 'feedback-banner wrong-bg';
+    banner.textContent = '✗ Not quite — see below';
+  }
+
+  document.getElementById('progress-score').textContent = `Score: ${score}`;
+  document.getElementById('explanation-text').textContent = q.explain;
+  document.getElementById('explanation').classList.add('show');
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.style.display = 'block';
+  nextBtn.textContent = current < questions.length - 1 ? 'Next Question →' : 'See Final Score ★';
+
+  setTimeout(() => {
+    nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 150);
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    showResults();
+  } else {
+    loadQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-card').style.display = 'none';
+  document.getElementById('progress-container').style.display = 'none';
+
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById('final-score').textContent = `${score} / ${questions.length}`;
+  document.getElementById('final-pct').textContent = `${pct}%`;
+  document.getElementById('final-correct').textContent = score;
+  document.getElementById('final-wrong').textContent = questions.length - score;
+
+  let star, title, sub;
+  if (pct >= 90) {
+    star = '★★★'; title = 'Troy Aikman Caliber';
+    sub = 'Three rings, zero excuses. You know this team cold. Jerry Jones would sign you to a lifetime contract.';
+  } else if (pct >= 75) {
+    star = '★★'; title = 'Emmitt Smith Tough';
+    sub = 'You played through the pain and delivered. A true Cowboys fan who did their homework.';
+  } else if (pct >= 60) {
+    star = '★'; title = 'Solid Starter';
+    sub = "You know the dynasty. A few gaps here and there, but you'd hold your own in any Cowboys bar conversation.";
+  } else if (pct >= 40) {
+    star = '☆'; title = 'Practice Squad';
+    sub = "You know the big names but the details slipped by. Time to fire up the highlight reels and study up.";
+  } else {
+    star = '✗'; title = "Leon Lett Moment";
+    sub = "You fumbled this one on the goal line. Watch the Super Bowl replays and try again — the dynasty deserves your full attention.";
+  }
+
+  document.getElementById('results-star').textContent = star;
+  document.getElementById('results-title').textContent = title;
+  document.getElementById('verdict-sub').textContent = sub;
+  document.getElementById('results-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quiz-card').style.display = 'block';
+  document.getElementById('progress-container').style.display = 'block';
+  document.getElementById('results-screen').style.display = 'none';
+  loadQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
